@@ -44,9 +44,11 @@ def budget_panels(
     logx: bool = True,
     size: tuple[float, float] = (7.0, 2.6),
     note_size: float = 5.5,
+    legend: str = "right",
 ) -> plt.Figure:
     """One scatter panel per entry of `panels` (module docstring); groups keep the order in which
-    they first appear, and the same marker and colour in every panel."""
+    they first appear, and the same marker and colour in every panel. `legend`: right (a column
+    beside the panels) or below (rows under them)."""
     groups: list[str] = []
     for pts in panels.values():
         for p in pts:
@@ -98,6 +100,11 @@ def budget_panels(
             if lab not in labels:
                 handles.append(h)
                 labels.append(lab)
-    fig.legend(handles, labels, loc="center right", frameon=False, fontsize=7)
-    fig.tight_layout(rect=(0, 0, 0.82, 1))
+    if legend == "below":
+        ncol = (len(labels) + 1) // 2
+        fig.legend(handles, labels, loc="lower center", ncol=ncol, frameon=False, fontsize=7)
+        fig.tight_layout(rect=(0, 0.17, 1, 1))
+    else:
+        fig.legend(handles, labels, loc="center right", frameon=False, fontsize=7)
+        fig.tight_layout(rect=(0, 0, 0.82, 1))
     return fig
