@@ -166,16 +166,24 @@ def bar_panel(
             ha="center",
             va="bottom",
             fontsize=label_size,
+            zorder=3,  # over a reference line, which its background hides
+            bbox={"boxstyle": "square,pad=0.05", "fc": ax.get_facecolor(), "ec": "none"},
         )
     if reference is not None:
         label, y = reference
         ax.axhline(y, color="0.35", lw=0.8, ls=(0, (3, 2)), zorder=0.5)
-        above = y < 0.85 * ymax  # near the top: under the line at the left, clear of the bars' values
+        above = (
+            y < 0.85 * ymax
+        )  # near the top: under the line at the left, clear of the bars' values
+        heights = [b.y or 0.0 for b in bars]
+        right = max(heights[-2:]) <= max(
+            heights[:2]
+        )  # above the line: at the end with the lower bars
         ax.text(
-            len(bars) - 0.45 if above else -0.45,
+            (len(bars) - 0.45 if right else -0.45) if above else -0.45,
             y + (0.015 if above else -0.02) * ymax,
             label,
-            ha="right" if above else "left",
+            ha="right" if above and right else "left",
             va="bottom" if above else "top",
             fontsize=label_size,
             color="0.3",
