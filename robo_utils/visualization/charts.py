@@ -199,10 +199,11 @@ def line_panel(
     colors: dict[str, str],
     logx: bool = False,
     label_size: float = 5.5,
+    end_labels: bool = True,
 ) -> None:
     """One line with markers per series (a single point: its marker alone), its last value written
-    to the right of its last point (alternately a little above and below, so close ends stay apart).
-    A group's marker is fixed by its position in `colors`, as in `shared_legend`."""
+    (`end_labels`) to the right of its last point (alternately a little above and below, so close
+    ends stay apart). A group's marker is fixed by its position in `colors`, as in `shared_legend`."""
     order = list(colors)
     for k, s in enumerate(series):
         c = colors[s.group]
@@ -218,6 +219,8 @@ def line_panel(
             elinewidth=0.6,
             label=s.group,
         )
+        if not end_labels:
+            continue
         ax.annotate(
             f"{s.ys[-1]:.1f}",
             (s.xs[-1], s.ys[-1]),
